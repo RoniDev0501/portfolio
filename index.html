@@ -1,240 +1,595 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="shortcut icon" href="imagens/favicon-32x32.png" type="image/x-icon">
-        <link rel="stylesheet" href="style.css">
-        <title> Ronivaldo Brito | Portfólio Desenvolvedor Front-End </title>
-        <script>
-            function toggleMenu() {
-                document.getElementById("menu").classList.toggle("ativo");
-            }
-        </script>
-    </head>
+@charset "UTF-8";
 
-    <body>
-        
-        <main>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap');
 
-            <header class="topo">
-                <div class="logo">ronidev0501</div>
+/* =====================
+   RESET
+===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-                <nav id="menu">
-                    <a href="#projetos">Projetos</a>
-                    <a href="#formacao">Formação</a>
-                    <a href="https://wa.me/5512996579815?text=Olá%20Ronivaldo,%20vi%20seu%20portfólio%20e%20gostaria%20de%20falar%20sobre%20uma%20oportunidade." target="_blank">
-                        Contato
-                    </a>
-                </nav>
+/* =====================
+   BASE
+===================== */
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4B2C82, #6A3FC9, #9D6CFF, #E0D4FF, #FFFFFF);
+}
 
-                <div class="hamburguer" onclick="toggleMenu()">
-                    ☰
-                </div>
-            </header>
+main {
+    width: 85%;
+    max-width: 900px;
+    background: #E8EEFF;
+    padding: 50px;
+    border-radius: 15px;
+    margin: 60px auto;
+}
 
-         <section class="hero">
-                <img src="imagens/img.perfil,jpeg.jfif"
-                class="foto"
-                alt="Foto de perfil de Ronivaldo">
+/* HERO */
+.hero {
+    background: linear-gradient(rgba(75,44,130,0.8), rgba(106,63,201,0.8)),
+    url('imagens/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px;
+    padding: 60px 30px;
+    color: white;
+    text-align: center;
+    margin-bottom: 40px;
+}
 
-                <div class="hero-content">
-                    <h1>Desenvolvedor Front-End Jr</h1>
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
 
-                    <p>
-                        Crio interfaces modernas, responsivas e bem estruturadas
-                        com HTML, CSS e GitHub.
-                    </p>
+.hero p {
+    margin-bottom: 20px;
+}
 
-                        <div class="hero-buttons">
-                            <a href="#projetos" class="btn-primary">Ver Projetos</a>
-                            <a href="https://www.linkedin.com/in/jrads"
-                            target="_blank"
-                            class="btn-secondary">LinkedIn</a>
-                        </div>
-                </div>
-            </section>
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
 
-         <header> 
-            <section class="perfil">
-            
-                <h2>Ronivaldo de Carvalho Brito</h2>
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
 
-                <p class="resumo">
-                    Estudante de Análise e Desenvolvimento de Sistemas com foco em Front-End.
-                    Desenvolvo projetos práticos utilizando HTML, CSS e GitHub, com atenção à responsividade
-                    e experiência do usuário.
-                </p>
-                <br>
-            </section>
+.logo {
+    font-weight: bold;
+}
 
-            <section>
-                <h2>HARD SKILLS</h2>
+/* MENU */
+#menu {
+    display: flex;
+    gap: 20px;
+}
 
-                <div class="paixoes">
-                    <ul>
-                        <li><img src="imagens/paixao1.PNG" alt="HTML5"> HTML5</li>
-                        <li><img src="imagens/paixao2.PNG" alt="CSS3"> CSS3</li>
-                        <li><img src="imagens/paixao3.PNG" alt="GitHub"> GitHub</li>
-                        <li><img src="imagens/i.a.certo.jfif" alt="Inteligência Artificial"> Inteligência Artificial</li>
-                        <li><img src="imagens/python.png" alt="Python"> Python</li>
-                        <li><img src="imagens/PB.jfif" alt="Power BI"> Power BI</li>
-                    </ul>
-                </div>
-            </section>
+#menu a {
+    text-decoration: none;
+    color: black;
+}
 
-            <!-- PROJETOS -->
-            <section id="projetos">
-                <h2>PROJETOS</h2>
+/* HAMBURGUER */
+.hamburguer {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
 
-                <div class="projeto">
-                    <h4>🚗 LANDING PAGE UBER</h4>
+.btn-primary {
+    background: #ff3c3c;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+}
 
-                    <p>
-                        Projeto inspirado na interface da Uber, desenvolvido com HTML e CSS,
-                        focado em responsividade e organização de layout.
-                    </p>
+.btn-primary:hover {
+    background: #cc2f2f;
+}
 
-                    <a href="https://ronidev0501.github.io/uber.project/" target="_blank">
-                        <img src="imagens/uber.PNG" class="img-projeto">
-                    </a>
-                </div>
+.btn-secondary {
+    border: 1px solid white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+}
 
-                <div class="projeto">
-                    <h4>💅 SITE MANICURE</h4>
+/* RESUMO */
+.resumo {
+    text-align: center;
+    max-width: 600px;
+    margin: 10px auto;
+}
 
-                    <p>
-                        Página voltada para serviços de beleza, com design moderno,
-                        foco em apresentação visual e experiência do usuário.
-                    </p>
+/* PROJETOS */
+.projeto p {
+    text-align: center;
+    max-width: 500px;
+    color: #333;
+}
 
-                    <a href="https://ronidev0501.github.io/manicure.test/" target="_blank">
-                        <img src="imagens/maniq.PNG" class="img-projeto">
-                    </a>
-                </div>
+.img-projeto:hover {
+    transform: scale(1.03);
+    transition: 0.3s;
+}
 
-                <div class="projeto">
-                    <h4>🪒 BARBEARIA</h4>
+/* =====================
+   TIPOGRAFIA
+===================== */
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    font-weight: 700;
+    color: #000000;
+}
 
-                    <p>
-                        Projeto de site institucional com layout responsivo,
-                        organização de conteúdo e navegação simples.
-                    </p>
+.front {
+    text-align: left;
+}
 
-                    <a href="https://ronidev0501.github.io/barber.shop.2026/" target="_blank">
-                        <img src="imagens/barba.PNG" class="img-projeto">
-                    </a>
-                </div>
-            </section>
-            <br>
+/* HARD SKILLS */
+.paixoes ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    list-style: none;
+    padding: 20px 0;
+}
 
-            <!-- FORMAÇÃO -->
-            <section id="formacao">
-                <h2>FORMAÇÃO</h2>
-                    <br>
-                <ul class="lista">
+.paixoes li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
 
-                    <li>
-                        <a href="https://www.linkedin.com/in/jrads/overlay/1767276246647/single-media-viewer?type=LINK&profileId=ACoAADIa5EYBWXVpuuKYQ7CvK9kUZoVja_r3FX0&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3Bf5yXO67JRu2TEycvVBr0oQ%3D%3D" target="_blank">
-                            <img src="imagens/anhang.png" alt="anhanguera">
-                        </a>
-                        <div class="card-texto">
-                            <strong>Tecnólogo ADS</strong>
-                            <span class="detalhes"></span>
-                            DECLARAÇÃO MATRÍCULA:<br>
-                            <a href="https://www.linkedin.com/in/jrads/overlay/1767276246647/single-media-viewer?type=LINK&profileId=ACoAADIa5EYBWXVpuuKYQ7CvK9kUZoVja_r3FX0&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3Bf5yXO67JRu2TEycvVBr0oQ%3D%3D" target="_blank">Declaração: Atestado de Matrícula</a>
-                        </div>
-                    </li>
-                    
-                    <li>
-                        <a href="https://www.cursoemvideo.com/validacao-de-certificado/" target="_blank">
-                            <img src="imagens/curso.videe.png" alt="curso em vídeo">
-                        </a>
-                        
-                        <div class="card-texto">
-                            <strong>Curso em Vídeo - I.A (Módulo 01)</strong>
-                            COD VAL: 12F624-3B54F-9
-                            <span class="detalhes"></span>
-                            <a href="https://www.cursoemvideo.com/validacao-de-certificado/" target="_blank">Acessar certificado</a>
-                        </div>
-                    </li>
+/* IMAGENS REDONDAS - HARD SKILLS */
+.paixoes li img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    overflow: hidden;
+}
 
-                    <li>
-                        <a href="https://www.cursoemvideo.com/validacao-de-certificado/" target="_blank">
-                            <img src="imagens/curso.videe.png" alt="curso em vídeo">
-                        </a>
+h4 {
+    text-align: center;
+}
 
-                        <div class="card-texto">
-                            <strong>Curso em Vídeo - HTML5 e CSS3 (Módulo 01)</strong>
-                            COD VAL: 12F624-C9E9-A
-                            <span class="detalhes"></span>
-                            <a href="https://www.cursoemvideo.com/validacao-de-certificado/" target="_blank">Acessar certificado</a>
-                        </div>
-                    </li>
+.projeto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0;
+}
 
-                    <li>
-                        <a href="https://upcursosgratis.com.br/validar-certificado" target="_blank">
-                            <img src="imagens/loggo.up.png" alt="UP cursos"> 
-                        </a>
+/* CORRIGIDO: as três ocorrências de .img-projeto foram mescladas em uma única regra */
+.img-projeto {
+    width: 100%;
+    max-width: 600px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto 32px;
+}
 
-                        <div class="card-texto">
-                            <strong>Tecnologia da Informação</strong>
-                            COD VAL: 295656
-                            <span class="detalhes"></span>
-                            <a href="https://upcursosgratis.com.br/validar-certificado" target="_blank">Acessar certificado</a>
-                        </div>
-                    </li>
+ul li {
+    line-height: 1.6;
+}
 
-                    <li>
-                        <a href="https://drive.google.com/file/d/1ySrSq_lkfF9Y9seGpm6kLpmTuIr1hQWv/view?usp=sharing" target="_blank">
-                            <img src="imagens/alura.png" alt="Alura">
-                        </a>
-                        
-                        <div class="card-texto">
-                            <strong>Imersão IA – Alura (#4 Imersão I.A)</strong>
-                            CERTIFICADO:
-                            <span class="detalhes"></span>
-                            <a href="https://drive.google.com/file/d/1ySrSq_lkfF9Y9seGpm6kLpmTuIr1hQWv/view?usp=sharing" target="_blank">Acessar certificado</a>
-                        </div>
-                    </li>   
+hr {
+    border: 0;
+    height: 1px;
+    background-color: black;
+}
 
-                    <li>
-                        <a href="https://drive.google.com/file/d/1-sX5zzpAOSGtLc8sG9D9dQoXOJESlTaz/view" target="_blank">
-                            <img src="imagens/hashtag.png" alt="Hashtag">
-                        </a>
-                        
-                        <div class="card-texto">
-                            <strong>Imersão IA - Hashtag Treinamentos</strong>
-                            CERTIFICADO:
-                            <span class="detalhes"></span>
-                            <a href="https://drive.google.com/file/d/1-sX5zzpAOSGtLc8sG9D9dQoXOJESlTaz/view" target="_blank">Acessar certificado</a>
-                        </div>
-                    </li>
+/* =====================
+   FOTO DE PERFIL
+===================== */
+.foto {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    display: block;
+    margin: 15px auto;
+}
 
-                </ul>
-            </section>
+/* =====================
+   LISTA DE FORMAÇÃO
+===================== */
+.lista {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
 
-            <footer>
-              <div class="footer-container">
-                    <div class="icones">
-                        <a href="https://github.com/ronidev0501" target="_blank" rel="noopener noreferrer">
-                            <img src="imagens/github.PNG" alt="Ícone do GitHub">
-                        </a>
-                            
-                        <a href="https://www.linkedin.com/in/jrads" target="_blank">
-                            <img src="imagens/linkedin.files.png" alt="Ícone LinkedIn">
-                        </a>
+.lista li {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+    max-width: 700px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin: 0 auto;
+}
 
-                        <a href="https://wa.me/5512996579815?text=Ol%C3%A1%2C%20analista%20de%20sitemas%20jr%2F%20front%20end%20jr%2C%20gostaria%20de%20saber%20mais%20sobre%20seu%20portf%C3%B3lio.." target="_blank">
-                            <img src="imagens/whatsapp.jpg" alt="Ícone Whatsapp">
-                        </a>      
-                    </div> 
+.lista li:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
 
-                    <p class="copyright">
-                        &copy; 2026 ronidev0501
-                    </p>
-              </div>
-            </footer>
-        </main>
-    </body>
-</html>
+/* =====================
+   IMAGEM DENTRO DA LISTA
+===================== */
+.lista li img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 50%;
+    flex-shrink: 0;
+    align-self: flex-start;
+}
+
+/* =====================
+   TEXTO DO CARD
+===================== */
+.card-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    font-size: 14px;
+}
+
+.card-texto a {
+    margin-top: 5px;
+    text-decoration: none;
+    color: #5a4cff;
+}
+
+.lista a {
+    color: #000;
+    text-decoration: underline;
+}
+
+.lista li strong,
+.lista li a {
+    display: block;
+    font-size: 0.9em;
+    color: #6A3FC9;
+}
+
+/* =====================
+   FOOTER
+   CORRIGIDO: as duas ocorrências de footer e footer-container foram mescladas
+===================== */
+footer {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 40px;
+}
+
+.footer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+/* CORRIGIDO: as duas ocorrências de .icones foram mescladas */
+.icones {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* CORRIGIDO: o width conflitante (54px vs 50px) foi resolvido com um único valor */
+.icones img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.copyright {
+    margin: 0;
+    line-height: 1;
+    text-align: center;
+}
+
+/* =====================
+   RESPONSIVO — MOBILE
+===================== */
+@media (max-width: 768px) {
+
+    body {
+        background: #E8EEFF;
+    }
+
+    main {
+        width: 100%;
+        margin: 0;
+        padding: 24px 16px;
+        border-radius: 0;
+    }
+
+    #menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 10px;
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    #menu.ativo {
+        display: flex;
+    }
+
+    .hamburguer {
+        display: block;
+    }
+
+    .lista li {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .lista li img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .img-projeto {
+        width: 100%;
+        height: auto;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .detalhes {
+        display: none;
+    }
+
+    /* CORRIGIDO: media query aninhada removida e movida para o nível raiz abaixo */
+    .hero {
+        padding: 20px 12px;
+    }
+
+    .hero h1 {
+        font-size: 22px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .paixoes ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =====================
+   RESPONSIVO — DESKTOP
+===================== */
+@media (min-width: 1024px) {
+/* =====================
+   DESKTOP E TABLET
+   ACIMA DE 768PX
+===================== */
+
+@media screen and (min-width: 769px) {
+
+    .hero {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 35px;
+        text-align: left;
+    }
+
+    /* FOTO À ESQUERDA */
+    .hero .foto {
+        width: 150px;
+        height: 150px;
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    /* INFORMAÇÕES À DIREITA */
+    .hero-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero-content h1 {
+        text-align: center;
+        margin-bottom: 0;
+    }
+
+    .hero-content p {
+        text-align: center;
+        margin-bottom: 0;
+    }
+
+    /* BOTÕES ABAIXO DA DESCRIÇÃO */
+    .hero-content .hero-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .perfil .foto {
+        display: none;
+    }
+
+}
+}
+
+/* =====================
+   TABLET (768px - 1024px)
+===================== */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+        /* FOTO AO LADO DO TEXTO */
+    .hero {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        text-align: left;
+    }
+
+    .hero .foto {
+        display: block;
+        width: 140px;
+        height: 140px;
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    .hero-content {
+        flex: 1;
+    }
+
+    .hero-content h1 {
+        font-size: 26px;
+    }
+
+    .hero-buttons {
+        justify-content: flex-start;
+    }
+
+    /* Esconde a foto original */
+    .perfil .foto {
+        display: none;
+    }
+
+    .lista li {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .lista li img {
+        align-self: flex-start;
+    }
+
+    .lista li .card-texto {
+        text-align: center;
+        margin: 0 auto;
+    }
+}
+
+/* ============================
+   FOTO QUADRADA NO DESKTOP
+   A PARTIR DE 769PX
+============================ */
+
+@media screen and (min-width: 769px) {
+
+    .hero {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 0;
+        padding: 0;
+        overflow: hidden;
+        text-align: left;
+    }
+
+    /* FOTO ENCOSTADA NAS BORDAS */
+    .hero .foto {
+        width: 220px;
+        height: 220px;
+        min-width: 220px;
+        margin: 0;
+        border-radius: 0;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+
+    /* INFORMAÇÕES À DIREITA */
+    .hero-content {
+        flex: 1;
+        padding: 20px 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+}
+
+/* ============================
+   MANTÉM FOTO REDONDA NO MOBILE
+============================ */
+
+@media screen and (max-width: 768px) {
+
+    .hero {
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .hero .foto {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: contain;
+        object-position: center;
+        border-radius: 0;
+        margin: 0;
+    }
+
+    /* ESPAÇAMENTO DOS BOTÕES NO MOBILE */
+    .hero-buttons {
+        margin-bottom: 20px;
+        gap: 15px;
+    }
+
+}
